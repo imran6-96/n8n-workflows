@@ -1,18 +1,19 @@
-# n8n LinkedIn Auto-Poster Workflow
+# n8n LinkedIn Auto-Poster
 
-An automated n8n workflow that watches a Google Sheet for new article links and automatically posts them to LinkedIn.
+An n8n workflow that uses Google Gemini to turn articles listed in a Google Sheet into LinkedIn posts.
 
-## Overview
-
-This workflow automates personal or business content distribution by monitoring a specific Google Sheet. Whenever a new row containing an article URL or post text is added, n8n grabs the content and publishes it directly to your LinkedIn profile/page.
+## How it works
+1. A Google Sheets trigger detects a new row.
+2. A first Gemini step summarizes the article.
+3. A second Gemini step writes a LinkedIn post from that summary.
+4. The post is published to LinkedIn automatically.
 
 ## Prerequisites
-
-Before importing this workflow, ensure you have:
-* An active **n8n** instance (Localhost, Docker, or Self-hosted).
-* A **Google Cloud Platform** project with Google Sheets API enabled and OAuth credentials.
-* A **LinkedIn Developer App** set up with `w_member_social` permissions for OAuth authentication.
-* A target **Google Sheet** with headers for your posts (e.g., `Title`, `URL`, `Status`).
+- An n8n instance (cloud or self-hosted)
+- Google OAuth credentials with access to Google Sheets
+- A Google Gemini API key
+- A LinkedIn Developer App with the `w_member_social` permission
+- A Google Sheet with a header row
 
 ## How to Import & Setup
 
