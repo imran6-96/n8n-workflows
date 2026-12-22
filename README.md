@@ -18,7 +18,7 @@ An n8n workflow that uses Google Gemini to turn articles listed in a Google Shee
 ## How to Import & Setup
 
 1. **Download the Workflow:**
-   * Download the `workflow.json` file from this repository.
+   * Download the `LinkedIn AutoPost.json` file from this repository.
 
 2. **Import into n8n:**
    * Open your n8n canvas.
