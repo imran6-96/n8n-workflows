@@ -12,17 +12,17 @@
         },
         "documentId": {
           "__rl": true,
-          "value": "1jkFO3JSURvwaPzQzerIQDGxu-MFh6G2PzGyWC2jVCnA",
+          "value": "YOUR_SHEET_ID",
           "mode": "list",
           "cachedResultName": "article links sheet",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jkFO3JSURvwaPzQzerIQDGxu-MFh6G2PzGyWC2jVCnA/edit?usp=drivesdk"
+          "cachedResultUrl": ""
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jkFO3JSURvwaPzQzerIQDGxu-MFh6G2PzGyWC2jVCnA/edit#gid=0"
+          "cachedResultUrl": ""
         },
         "options": {}
       },
@@ -111,7 +111,7 @@
     },
     {
       "parameters": {
-        "person": "uVd6ynXr0n",
+        "person": "YOUR_LINKEDIN_PERSON_ID",
         "text": "={{ $json.text }}",
         "additionalFields": {}
       },
