@@ -1,0 +1,307 @@
+{
+  "name": "Internship Tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        -128
+      ],
+      "id": "27ff728f-62e5-41c9-9029-020895b76277",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+                "text": "=You write internship application emails for one candidate, using only the facts below.\n\nCANDIDATE\nName: YOUR_NAME\nEducation: YOUR_EDUCATION\nSkills: YOUR_SKILLS\nProjects:\n- YOUR_PROJECT_1\n- YOUR_PROJECT_2\n- YOUR_PROJECT_3\n\nOUTPUT\n1. Title: copy the input title exactly.\n2. Link: copy the input link exactly.\n3. Published Date: copy the input date exactly.\n4. About Company: summarize only what the posting says. If nothing, write \"Not specified\".\n5. Job Description: summarize the stated responsibilities. If none, write \"Not specified\".\n6. Technical Skills: comma-separated skills the posting mentions or the title clearly requires.\n7. Cover letter: 150-200 words, ready to send.\n\nCOVER LETTER RULES\n- Start with \"Dear Hiring Manager,\".\n- Name the role, and the company if known.\n- Mention only the skills and the one or two projects above that best fit this job.\n- Never claim a skill, job, result or experience that isn't listed. If the job needs something the candidate lacks, leave it out.\n- Don't invent facts about the company. Use plain, confident language without flattery.\n- No placeholders or square brackets.\n- End exactly with:\nRegards,\nYOUR_NAME\nYOUR_EMAIL | YOUR_PHONE\nYOUR_GITHUB_URL\n\nINPUT\nTitle: {{ $json.jobTitle }}\nLink: {{ $json.url }}\nPublished Date: {{ $json.pubDate }}\nCompany: {{ $json.companyName }}\nEligible location: {{ $json.jobGeo }}\nPosting text: {{ $json.jobDescription.replace(/<[^>]*>/g, ' ') }}",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        672,
+        -128
+      ],
+      "id": "1e984343-d293-4bf9-90b0-39ac94920685",
+      "name": "Basic LLM Chain",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        688,
+        112
+      ],
+      "id": "51e9d061-c688-47bd-bcff-21993440d848",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "i7QBz61BHY13ZzM9",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"title\": \"Software Engineer Intern\",\n  \"link\": \"https://example.com/job\",\n  \"published_date\": \"2026-12-21\",\n  \"about_company\": \"Company summary\",\n  \"job_description\": \"Responsibilities summary\",\n  \"technical_skills\": [\"Python\", \"SQL\"],\n  \"cover_letter\": \"Dear Hiring Manager, ...\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        816,
+        112
+      ],
+      "id": "9bd69c22-59c5-43b3-b027-0e6bc20071ac",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Intern Postings on Jobicy",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Title": "={{ $json.output.title }}",
+            "Link": "={{ $json.output.link }}",
+            "Published Date": "={{ $json.output.published_date }}",
+            "About Company": "={{ $json.output.about_company }}",
+            "Job Description": "={{ $json.output.job_description }}",
+            "Technical Skills": "={{ $json.output.technical_skills.join(', ') }}",
+            "Cover letter": "={{ $json.output.cover_letter }}"
+          },
+          "matchingColumns": [
+            "Link"
+          ],
+          "schema": [
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Link",
+              "displayName": "Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Published Date",
+              "displayName": "Published Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "About Company",
+              "displayName": "About Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job Description",
+              "displayName": "Job Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Technical Skills",
+              "displayName": "Technical Skills",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Cover letter",
+              "displayName": "Cover letter",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        -128
+      ],
+      "id": "d8a4a06a-4f18-4a1a-afbe-550e1c55561e",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TXK5WqlvQ2N8Ejd6",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://jobicy.com/api/jobs?type=internship",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        -128
+      ],
+      "id": "38d97011-b5f4-4794-9e4b-a4ce296c5d86",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "jobs",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        -128
+      ],
+      "id": "76ac607a-884a-466d-ba24-c8d15fb88a16",
+      "name": "Split Out"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7f290079-5db8-4cd4-b307-c543cda3e0b1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": ""
+  },
+  "nodeGroups": [],
+  "id": "hPLjGW9Io6E5dbZQ",
+  "tags": []
+}
