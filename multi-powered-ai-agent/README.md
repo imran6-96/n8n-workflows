@@ -1,11 +1,18 @@
-# Multi Powered AI Agent (n8n)
+# Multi-Tool AI Agent (Telegram Bot)
 
 A Telegram bot built in n8n. It reads your messages, picks the right tool when needed, and answers you in Telegram. It remembers your conversation.
+
+##Demo
+
+
+https://github.com/user-attachments/assets/6d6db9d7-d8ee-41ff-8442-375bbf4d2c91
+
+
 
 ## What it does
 
 - **Telegram Trigger** listens for new messages.
-- **AI Agent** reads the message and decides how to answer. It uses `models/gemini-3.5-flash-lite` as the main model.
+- **AI Agent** reads the message, decides how to answer and picks a tool when needed. It runs on Google Gemini (`gemini-3.5-flash-lite`).
 - **Send a text message** sends the answer back to the same chat.
 
 ## Tools the agent can use
